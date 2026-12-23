@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1e40af">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Кондиционерщик: Обучение PRO</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1e40af;--primary-light:#3b82f6;--accent:#f59e0b;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--success:#10b981;--danger:#ef4444;--warn:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:72px;font-size:15px;line-height:1.55}
+header{background:linear-gradient(135deg,var(--primary),#1e3a8a);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header h1{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+header .sub{font-size:12px;opacity:.85;margin-top:3px}
+main{padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;padding:6px 0;z-index:10;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+nav button{flex:1;background:none;border:none;padding:6px 0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .ico{font-size:20px;line-height:1}
+nav button.active{color:var(--primary);font-weight:600}
+.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card-title{font-weight:700;font-size:15px}
+.card-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.btn{background:var(--primary);color:#fff;border:none;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer;width:100%;margin-top:8px;transition:background .15s}
+.btn:active{background:#1e3a8a}
+.btn.secondary{background:var(--border);color:var(--text)}
+.btn.success{background:var(--success)}
+.btn.danger{background:var(--danger)}
+.btn.small{width:auto;padding:7px 12px;font-size:13px;margin:0}
+.section-title{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:16px 4px 8px}
+.lesson-card{display:flex;gap:12px;align-items:center;cursor:pointer;transition:transform .1s}
+.lesson-card:active{transform:scale(.98)}
+.lesson-emoji{font-size:32px;flex-shrink:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:12px}
+.lesson-info{flex:1;min-width:0}
+.lesson-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.done-badge{background:var(--success);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;flex-shrink:0}
+.read-progress{height:4px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden}
+.read-progress>div{height:100%;background:var(--primary);transition:width .3s}
+.lesson-content{line-height:1.7;font-size:15px}
+.lesson-content h3{font-size:16px;margin:18px 0 8px;color:var(--primary);font-weight:700}
+.lesson-content h4{font-size:14px;margin:14px 0 6px;font-weight:700}
+.lesson-content p{margin:8px 0;color:#1e293b}
+.lesson-content ul,.lesson-content ol{margin:8px 0 8px 20px}
+.lesson-content li{margin:4px 0;color:#1e293b}
+.lesson-content strong{color:var(--primary)}
+.lesson-content .note{background:#fef3c7;border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+.lesson-content .warn{background:#fee2e2;border-left:4px solid var(--danger);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+.lesson-content .tip{background:#d1fae5;border-left:4px solid var(--success);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+.lesson-content table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+.lesson-content th,.lesson-content td{padding:8px;border:1px solid var(--border);text-align:left}
+.lesson-content th{background:#f8fafc;font-weight:700}
+.back-btn{background:none;border:none;color:var(--primary);font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.quiz-q{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.quiz-q .num{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.quiz-q .question{font-weight:600;margin:6px 0 10px;font-size:15px}
+.quiz-opt{display:block;padding:11px 12px;border:2px solid var(--border);border-radius:9px;margin-bottom:7px;cursor:pointer;font-size:14px;transition:all .15s;background:#fff}
+.quiz-opt:active{transform:scale(.99)}
+.quiz-opt.selected{border-color:var(--primary);background:#eff6ff}
+.quiz-opt.correct{border-color:var(--success);background:#d1fae5}
+.quiz-opt.wrong{border-color:var(--danger);background:#fee2e2}
+.quiz-opt.locked{cursor:default}
+.quiz-opt .explain{font-size:12px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--border);display:none}
+.quiz-opt.show-explain .explain{display:block}
+.quiz-score{text-align:center;padding:20px;background:#fff;border-radius:12px;margin-bottom:10px}
+.quiz-score .big{font-size:44px;font-weight:700;color:var(--primary)}
+.quiz-score .msg{font-size:15px;margin-top:8px;color:var(--muted)}
+.diag-item{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.diag-item .symptom{font-weight:600;font-size:14px}
+.diag-item .arrow{float:right;color:var(--muted);font-size:12px}
+.diag-detail{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.diag-detail h3{color:var(--primary);font-size:15px;margin-bottom:8px}
+.diag-detail .causes{margin:8px 0}
+.diag-detail .cause{padding:8px 10px;background:#f8fafc;border-radius:8px;margin-bottom:6px;font-size:14px}
+.diag-detail .cause strong{color:var(--danger)}
+.diag-detail .solution{padding:10px;background:#d1fae5;border-radius:8px;font-size:14px;margin-top:8px}
+.ref-tab{background:#fff;border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}
+.ref-tab strong{color:var(--primary)}
+.wh-gas{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid var(--border)}
+.wh-gas:last-child{border:none}
+.wh-gas .name{font-weight:700;font-size:15px;color:var(--primary)}
+.wh-gas .props{font-size:12px;color:var(--muted);line-height:1.6}
+.safety-list{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.safety-list li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.5}
+.safety-list li:last-child{border:none}
+.safety-list li strong{color:var(--danger)}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat .num{font-size:22px;font-weight:700;color:var(--primary)}
+.stat .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal.hidden{display:none}
+.modal-content{background:#fff;border-radius:14px;padding:20px;max-width:320px;text-align:center}
+.modal-content h2{font-size:17px;margin-bottom:10px}
+.modal-content p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.modal-content .btn{margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:30px 20px;font-size:14px}
+.empty .emoji{font-size:40px;display:block;margin-bottom:10px;opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hdr-title">📚 Кондиционерщик: Обучение</h1>
+  <div class="sub" id="hdr-sub">Теория · Практика · Тесты</div>
+</header>
+<main id="content"></main>
+<nav id="nav"></nav>
+<div id="modal" class="modal hidden"><div class="modal-content" id="modalContent"></div></div>
+
+<script>
+/* ==================== УТИЛИТЫ ==================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DB = {
+  load(k, def){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
+  save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+/* ==================== КОНТЕНТ: УРОКИ ==================== */
+const LESSONS = [
+  {
+    id:'L1', emoji:'🔄', title:'Как работает кондиционер',
+    desc:'Цикл сжатия, испарения и конденсации',
+    content:`
+      <h3>Основной принцип</h3>
+      <p>Кондиционер <strong>не производит холод</strong> — он <strong>переносит тепло</strong> из помещения на улицу. Это тепловой насос, работающий по замкнутому циклу с фазовыми переходами хладагента.</p>
+
+      <h3>Четыре основных элемента</h3>
+      <ol>
+        <li><strong>Компрессор</strong> — сжимает газ, повышая давление и температуру</li>
+        <li><strong>Конденсатор</strong> (наружный блок) — горячий газ отдаёт тепло улице и становится жидкостью</li>
+        <li><strong>ТРВ / капилляр</strong> — резко снижает давление, хладагент охлаждается</li>
+        <li><strong>Испаритель</strong> (внутренний блок) — холодный хладагент кипит, забирая тепло из комнаты</li>
+      </ol>
+
+      <h3>Цикл по шагам</h3>
+      <p><strong>1. Сжатие.</strong> Компрессор всасывает холодный пар низкого давления (~5 бар) и сжимает до ~20-25 бар. Температура растёт до 70-90°C.</p>
+      <p><strong>2. Конденсация.</strong> Перегретый пар проходит по конденсатору, вентилятор обдувает его уличным воздухом. Газ остывает, конденсируется в жидкость. На выходе — жидкость под высоким давлением (~40°C).</p>
+      <p><strong>3. Дросселирование.</strong> Жидкость проходит через ТРВ — давление падает с 20 до 5 бар. Температура резко падает до 0-7°C. Часть жидкости вскипает.</p>
+      <p><strong>4. Испарение.</strong> Холодная смесь поступает в испаритель. Вентилятор внутреннего блока продувает через него тёплый воздух комнаты. Хладагент закипает, забирает тепло, превращается в пар. Пар возвращается к компрессору — цикл замыкается.</p>
+
+      <h3>Ключевые понятия</h3>
+      <p><strong>Перегрев (superheat)</strong> — на сколько градусов пар на выходе испарителя теплее температуры кипения. Норма: 5-10°C. Слишком большой → мало фреона. Слишком малый → перезаправка или забит ТРВ.</p>
+      <p><strong>Переохлаждение (subcooling)</strong> — на сколько градусов жидкость на выходе конденсатора холоднее температуры конденсации. Норма: 5-12°C.</p>
+
+      <div class="tip">💡 <strong>Правило:</strong> если компрессор работает, но холода нет — проверяй перегрев и переохлаждение. Это даст 80% диагноза.</div>
+
+      <h3>Режим тепла (тепловой насос)</h3>
+      <p>В режиме обогрева цикл разворачивается четырёхходовым клапаном: наружный блок становится испарителем (забирает тепло с улицы даже при −15°C), внутренний — конденсатором (отдаёт тепло в комнату).</p>
+    `
+  },
+  {
+    id:'L2', emoji:'⚙️', title:'Устройство узлов',
+    desc:'Компрессор, вентиляторы, ТРВ, плата',
+    content:`
+      <h3>Компрессор</h3>
+      <p>Сердце системы. Типы:</p>
+      <ul>
+        <li><strong>Роторный (rotary)</strong> — большинство бытовых сплитов до 7 кВт. Компактный, надёжный</li>
+        <li><strong>Спиральный (scroll)</strong> — полупромышленные, тише и производительнее</li>
+        <li><strong>Поршневой</strong> — старые модели и промышленные</li>
+        <li><strong>Инверторный</strong> — с частотным приводом, плавно регулирует мощность</li>
+      </ul>
+      <p>Признаки износа: громкий металлический стук, повышенный ток, отсутствие разницы давления нагнетания/всасывания.</p>
+
+      <h3>Вентиляторы</h3>
+      <p>Два вентилятора: <strong>осевой</strong> в наружном блоке (обдувает конденсатор) и <strong>центробежный/тангенциальный</strong> во внутреннем (гонит воздух через испаритель).</p>
+      <p>Неисправности: не крутится (подшипник, пусковой конденсатор, обмотка), шумит (дисбаланс, износ), крутится медленно (засор, слабый конденсатор).</p>
+
+      <h3>ТРВ (терморегулирующий вентиль)</h3>
+      <p>Регулирует подачу фреона в испаритель. В бытовых сплитах часто заменён <strong>капиллярной трубкой</strong> — она дешевле, но не регулирует поток.</p>
+      <p>В инверторных моделях — <strong>ЭРВ (электронный ТРВ)</strong>, управляется платой по датчикам температуры.</p>
+
+      <h3>Плата управления</h3>
+      <p>Мозг кондиционера. Управляет компрессором (через реле или IPM-модуль), вентиляторами, ТРВ, читает датчики.</p>
+      <ul>
+        <li><strong>Датчики:</strong> воздуха помещения, испарителя, конденсатора, наружного воздуха</li>
+        <li><strong>Реле:</strong> пуск компрессора, вентиляторов</li>
+        <li><strong>IPM-модуль</strong> (инвертор) — силовой блок управления компрессором</li>
+        <li><strong>Приёмник ИК</strong> — приём сигнала с пульта</li>
+      </ul>
+      <div class="note">📝 Самая частая поломка платы — <strong>вздутые электролиты</strong> в блоке питания и <strong>пробитые IPM-модули</strong> после скачков напряжения.</div>
+
+      <h3>Четырёхходовой клапан</h3>
+      <p>Переключает направление фреона для режима «тепло/холод». Признак поломки: в одном режиме работает, в другом — нет.</p>
+
+      <h3>Датчики и их параметры</h3>
+      <table>
+        <tr><th>Датчик</th><th>Тип</th><th>Норма при 25°C</th></tr>
+        <tr><td>Воздух комнаты</td><td>NTC 10 кОм</td><td>~10 кОм</td></tr>
+        <tr><td>Трубка испарителя</td><td>NTC 10 кОм</td><td>~10 кОм</td></tr>
+        <tr><td>Трубка конденсатора</td><td>NTC 10 кОм</td><td>~10 кОм</td></tr>
+      </table>
+      <p>Отклонение сопротивления более чем на 20% → датчик под замену.</p>
+    `
+  },
+  {
+    id:'L3', emoji:'🧊', title:'Хладагенты (фреоны)',
+    desc:'R22, R410A, R32, R134a, R407C',
+    content:`
+      <h3>Классификация</h3>
+      <p>Хладагенты делятся на <strong>однокомпонентные</strong> (R22, R32, R134a) и <strong>смесевые</strong> (R410A, R407C). Смеси требуют заправки только в жидкой фазе — иначе нарушится состав!</p>
+
+      <h3>Основные типы</h3>
+      <h4>R22 (фреон-22)</h4>
+      <p>Классика до 2010-х. <strong>Озон-разрушающий</strong> — запрещён к производству с 2020 года. Всё ещё встречается в старых системах. Температура кипения −40,8°C. Давление при 25°C ≈ 10,4 бар.</p>
+
+      <h4>R410A</h4>
+      <p>Смесь R32/R125 (50/50). Рабочее давление <strong>в 1,6 раза выше R22</strong> — до 40 бар! Нельзя использовать медные трубки и инструменты для R22. Температура кипения −51,6°C. Давление при 25°C ≈ 16,5 бар.</p>
+
+      <h4>R32</h4>
+      <p>Однокомпонентный, слабогорючий (класс A2L). <strong>На 15-20% эффективнее R410A</strong>, требует меньше фреона. Давление при 25°C ≈ 16,9 бар. При утечке — обязательно вентиляция: при концентрации 14% и выше становится горючим.</p>
+
+      <h4>R134a</h4>
+      <p>Для автомобильных кондиционеров, холодильников, чиллеров. Давление ниже, чем у R22 (при 25°C ≈ 6,7 бар). Не смешивать с R12!</p>
+
+      <h4>R407C</h4>
+      <p>Смесь R32/R125/R134a. Близка по свойствам к R22 (замена 1:1). <strong>Температурный глайд</strong> (скольжение) ~7°C — учитывать при расчёте перегрева!</p>
+
+      <h3>Правила работы</h3>
+      <div class="warn">⚠️ <strong>Никогда не смешивайте разные хладагенты.</strong> Это приводит к поломке компрессора и необратимой порче системы.</div>
+      <ul>
+        <li>Заправка <strong>смесей</strong> — только в <strong>жидкой фазе</strong> (перевернуть баллон)</li>
+        <li>Заправка <strong>однокомпонентных</strong> — можно в газе или жидкости</li>
+        <li>Использовать только <strong>свой инструмент</strong> для R410A/R32 (высокое давление)</li>
+        <li>Не выпускать фреон в атмосферу — рекуперация или сжигание через рекуператор</li>
+        <li>Перед заправкой — вакуумирование <strong>не менее 30 минут</strong> до 200-500 микрон</li>
+      </ul>
+
+      <h3>Маркировка баллонов</h3>
+      <p>На баллоне всегда указано: тип газа, вес брутто/нетто, дата, класс опасности. <strong>R32 и R410A</strong> — розовые/синие баллоны (зависит от производителя). <strong>R22</strong> — зелёные. <strong>R134a</strong> — голубые. Цвет — только ориентир, читай маркировку!</p>
+    `
+  },
+  {
+    id:'L4', emoji:'📊', title:'Давление и температура',
+    desc:'Таблица PT, перегрев, переохлаждение',
+    content:`
+      <h3>Зачем нужна таблица PT</h3>
+      <p>Хладагент в системе находится в двух состояниях — газ и жидкость, и для каждого газа есть <strong>однозначная связь</strong> между давлением и температурой кипения/конденсации. Измеряя давление манометром, ты знаешь температуру в этой точке.</p>
+
+      <h3>Таблица давление-температура (бар, избыточное)</h3>
+      <table>
+        <tr><th>°C</th><th>R22</th><th>R410A</th><th>R32</th><th>R134a</th></tr>
+        <tr><td>0</td><td>4,0</td><td>7,0</td><td>7,1</td><td>1,9</td></tr>
+        <tr><td>5</td><td>4,8</td><td>8,2</td><td>8,4</td><td>2,4</td></tr>
+        <tr><td>10</td><td>5,8</td><td>9,6</td><td>9,8</td><td>3,0</td></tr>
+        <tr><td>15</td><td>7,0</td><td>11,1</td><td>11,4</td><td>3,7</td></tr>
+        <tr><td>20</td><td>8,3</td><td>12,9</td><td>13,2</td><td>4,5</td></tr>
+        <tr><td>25</td><td>9,9</td><td>15,2</td><td>15,5</td><td>5,6</td></tr>
+        <tr><td>30</td><td>11,7</td><td>17,6</td><td>18,0</td><td>6,7</td></tr>
+        <tr><td>40</td><td>14,2</td><td>21,4</td><td>22,0</td><td>9,2</td></tr>
+        <tr><td>50</td><td>18,3</td><td>27,5</td><td>28,4</td><td>12,2</td></tr>
+      </table>
+
+      <h3>Как измерить перегрев (superheat)</h3>
+      <ol>
+        <li>Замерить давление всасывания на сервисном порту (манометр низкого давления)</li>
+        <li>По таблице PT определить температуру кипения (T_кип)</li>
+        <li>Термопарой замерить температуру трубки всасывания у компрессора (T_вс)</li>
+        <li><strong>Перегрев = T_вс − T_кип</strong></li>
+      </ol>
+      <p><strong>Норма:</strong> 5-10°C. <strong>&gt;12°C</strong> → мало фреона. <strong>&lt;3°C</strong> → перезаправка или забит ТРВ/капилляр (жидкость летит в компрессор — опасно!).</p>
+
+      <h3>Как измерить переохлаждение (subcooling)</h3>
+      <ol>
+        <li>Давление нагнетания (манометр высокого давления)</li>
+        <li>По таблице — температура конденсации (T_конд)</li>
+        <li>Термопарой — температура жидкости на выходе конденсатора (T_ж)</li>
+        <li><strong>Переохлаждение = T_конд − T_ж</strong></li>
+      </ol>
+      <p><strong>Норма:</strong> 5-12°C. <strong>&gt;15°C</strong> → забит конденсатор или перезаправка. <strong>&lt;3°C</strong> → утечка.</p>
+
+      <div class="tip">💡 <strong>Лайфхак:</strong> при нормальной работе сплита разница температур на входе/выходе внутреннего блока — <strong>8-12°C</strong>. Быстрая проверка без манометров!</div>
+
+      <div class="note">📝 Для R407C добавляй <strong>температурный глайд 7°C</strong> к температуре кипения — иначе ошибёшься с перегревом.</div>
+    `
+  },
+  {
+    id:'L5', emoji:'🔧', title:'Вакуумирование и заправка',
+    desc:'Пошаговая процедура с нюансами',
+    content:`
+      <h3>Зачем вакуумировать</h3>
+      <p>Воздух и влага в системе — главные враги. Воздух повышает давление конденсации, влага замерзает в капилляре и образует кислоты, разрушающие компрессор. Вакуумирование удаляет и то, и другое.</p>
+
+      <h3>Необходимый инструмент</h3>
+      <ul>
+        <li>Вакуумный насос (2-ступенчатый, 3-4 CFM)</li>
+        <li>Вакуумметр (цифровой, до 500 микрон)</li>
+        <li>Манометрическая станция (2-вентильная)</li>
+        <li>Шланги (для R410A — с усиленными стенками)</li>
+        <li>Весы электронные (для точной заправки)</li>
+      </ul>
+
+      <h3>Процедура вакуумирования</h3>
+      <ol>
+        <li><strong>Проверить герметичность</strong> — опрессовать {
+  "name": "Кондиционерщик: Обучение PRO",
+  "short_name": "Кондишн Учёба",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e40af",
+  "theme_color": "#1e40af",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMWU0MGFmIi8+PHRleHQgeD0iMjU2IiB5PSIzMjAiIGZvbnQtc2l6ZT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj7wn5OaPC90ZXh0Pjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}азотом (10-40 бар в зависимости от газа), выдерconst CACHE = 'kondicioner-edu-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./index.html')))
+  );
+});
+жать 15 минут, падение давления &lt;1% — гер
